@@ -97,7 +97,7 @@ To repeat the experiments (several hours on a laptop):
 
 ## Credits
 
-- Built with help from Claude (Anthropic), which wrote much of the code and helped with research, design and writing.
+- Built with help from Claude (Anthropic)
 - GPT-2 by OpenAI. TinyStories-3M and the TinyStories dataset by Ronen Eldan and Yuanzhi Li (dataset license CDLA-Sharing-1.0).
 - PyTorch and Hugging Face Transformers. Figtree font from Google Fonts.
 - Partner tips: [US National Institute on Deafness and Other Communication Disorders](https://www.nidcd.nih.gov/health/aphasia).
