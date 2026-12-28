@@ -1,0 +1,6 @@
+{
+ "title": "Same test, stroke in a different place",
+ "text": "To check the timing result, we repeated it with the stroke in GPT-2's last six layers instead of its first six, over N_STROKES strokes. This stroke was milder. Late therapy was again not worse than early therapy, and practice mixed into stories again tied for the best scores. One result changed: here, drills alone did not break sentences. They just left them where the stroke left them, while every plan with everyday stories brought sentences back. So the drills finding depends on where the damage is.",
+ "note": "",
+ "readme": "**Same test, stroke in a different place.** I repeated the timing test with the stroke in GPT-2's last six layers instead of its first six, over 6 strokes (`python experiment.py timing-late`, results in `timing_late.jsonl`). Late therapy was again not worse, and mixed practice again tied for the best scores. But drills alone did not break sentences here; they just failed to bring them back. So the \"drills wreck sentences\" result depends on where the damage is."
+}
