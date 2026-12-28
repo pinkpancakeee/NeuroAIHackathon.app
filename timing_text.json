@@ -1,0 +1,13 @@
+{
+ "title": "It was not too late. But drills alone were not enough.",
+ "text": "Does starting therapy late make recovery harder? We gave the AI 12 strokes and changed only the timing. Waiting means it kept learning from everyday children's stories, with no word practice.",
+ "note": "Averages over 12 strokes. Before its stroke, the AI guessed 37% of next words right in these stories. Quotes come from one example stroke. The AI lost ground on words while it waited, then caught up. Mixing came within a point of the best plan on both tests, though the gaps between the last three plans are small. This is not a reason to delay care: an AI does not heal like a brain, and in a review of almost 6,000 people, therapy within a month of stroke was linked to the biggest gains. People more than six months after a stroke still improved.",
+ "labels": [
+  ["stroke", "Right after the stroke", "No help yet"],
+  ["waiting", "Waiting only", "120 rounds of stories"],
+  ["drills", "Drills only", "30 rounds of word practice"],
+  ["early", "Early therapy", "Practice first, then stories"],
+  ["late", "Late therapy", "Stories first, then practice"],
+  ["together", "Mixed", "Practice spread through the stories"]
+ ]
+}

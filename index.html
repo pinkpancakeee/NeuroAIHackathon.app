@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rewire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1f1e);--ink:light-dark(#0c2423,#e9f5f2);--soft:light-dark(#4b6462,#a3bdb9);--line:light-dark(#d4e3e0,#29504c);--band:light-dark(#e6f2ef,#102e2c);--teal:#0d5c58;--barc:light-dark(#0d5c58,#6cc2ba);--link:light-dark(#0d5c58,#ffe15a);--deep:#0a3f3c;--pink:#ffb4a6;--yel:#ffe15a;--red:#e0604a;--brain:#7d2f35}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3{margin:0 0 10px;line-height:1.08;font-weight:800}
+h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:19px;line-height:1.25}
+p{margin:0 0 12px;max-width:66ch}.lead{font-size:clamp(17px,1.6vw,20px)}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+header .in{display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px);max-width:none}
+.logo{font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:8px;padding:12px 0;flex:none}
+.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--yel),var(--pink) 45%,var(--brain) 75%)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;color:#d9ece9;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:#ffffff1a}nav a[aria-current=page]{color:#17302e;background:var(--yel)}
+@media(max-width:700px){header .in{flex-wrap:wrap;gap:0}nav{margin:0 -16px;padding:0 12px 8px;width:calc(100% + 32px)}.logo{padding:10px 0 4px}}
+main>section{display:none}main>section.on{display:block}
+.teal{background:var(--teal);color:#fff}.teal .soft,.teal .fine{color:#cfe6e2}.pinkband{background:#ffc9be;color:#2a1512}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:center}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}
+@media(max-width:820px){.two,.cols3{grid-template-columns:minmax(0,1fr)}}
+.btn{font:700 17px Figtree,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:10px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;text-decoration:none;gap:8px}
+.btn.solid{background:var(--yel);border-color:var(--yel);color:#17302e}.btn:hover{filter:brightness(1.06)}
+button{font:600 16px Figtree,system-ui,sans-serif;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.row-btn{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.fine{color:var(--soft);font-size:15px}.soft{color:var(--soft)}
+.stat b{display:block;font-size:clamp(36px,5vw,54px);line-height:1;font-weight:800;color:var(--teal)}
+:root[data-theme=dark] .stat b{color:var(--pink)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stat b{color:var(--pink)}}
+.step b{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--yel);color:#17302e;align-items:center;justify-content:center;margin-bottom:8px;font-size:17px}
+.hero canvas{width:100%;height:auto;display:block}
+.pill{display:inline-block;background:#ffffff26;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;margin-bottom:14px}
+/* live lab */
+.labgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:900px){.labgrid{grid-template-columns:minmax(0,1fr)}}
+#live{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;border-radius:14px}
+.layers{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:8px 0 4px;font-size:13px;text-align:center;color:#cfe6e2}
+.layers i{display:block;height:6px;border-radius:3px;background:#ffffff33;overflow:hidden;margin-bottom:3px}.layers i s{display:block;height:100%;background:var(--pink)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid #ffffff80;background:none;cursor:pointer;color:#fff}
+.seg button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#17302e}.seg button:disabled{opacity:.45;cursor:default}
+.ctl{margin:12px 0}.ctl>span{display:block;font-weight:700;margin-bottom:6px}
+.paper{background:#fff;color:#0c2423;border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.paper small{display:block;color:#4b6462;font-size:14px;margin-bottom:4px;font-weight:600}
+.paper p{font-size:18px;line-height:1.45;margin:0;overflow-wrap:anywhere;min-height:4.4em}.paper em{font-style:normal;color:#4b6462}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin:14px 0 6px}
+.meter .bar{grid-column:1/-1;height:14px;border-radius:7px;background:#ffffff33;position:relative;overflow:hidden}
+.meter .bar i{position:absolute;inset:0 auto 0 0;background:var(--yel)}.meter .bar u{position:absolute;top:0;bottom:0;width:3px;background:#fff}
+.big{font-size:44px;font-weight:800;line-height:1}
+select{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;border-radius:8px;padding:8px 10px;width:100%;background:#fff;color:#0c2423;border:0}
+/* therapy */
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.quiz li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #ffffff3a;padding:4px 0}
+.quiz span{font-weight:700}.quiz .no{color:var(--pink)}.quiz .no::before{content:"\2715  "}.quiz .ok::before{content:"\2713  "}
+#tbrain{display:block;width:100%;height:auto}.zone{cursor:pointer;outline:none}.zone .hit{fill:transparent}.zone:hover .hit,.zone:focus-visible .hit{fill:#ffffff26}.zone.on .hit{stroke:var(--yel);stroke-width:3;fill:#ffffff14}
+input[type=range]{width:100%;height:44px;accent-color:var(--yel)}
+/* findings */
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0}
+.bar{height:24px;background:var(--line);border-radius:4px;overflow:hidden;position:relative}.bar i{display:block;height:100%;background:var(--barc)}.bar i.b{background:var(--red)}
+.bar em{position:absolute;top:4px;bottom:4px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);opacity:.55}
+.row b{font-size:19px}
+.pair{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) minmax(0,1fr);gap:6px 24px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.pair.hd{border:0;font-weight:700;padding-bottom:4px}.pair small{display:block;color:var(--soft);font-size:15px}
+.pair q{grid-column:2/-1;color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.m{display:grid;grid-template-columns:minmax(0,1fr) 4.6em;gap:10px;align-items:center}.m b{font-size:18px}.m small{font-size:13px;color:var(--soft);display:inline}
+.key{font-size:32px;font-weight:800;line-height:1.1}
+@media(max-width:760px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.pair>:first-child,.pair q{grid-column:1/-1}.pair.hd>:first-child{display:none}.row{grid-template-columns:minmax(0,1fr) 5em}.row>:first-child{grid-column:1/-1}}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700}
+.scroll{overflow-x:auto}
+/* practice */
+#card{background:#fff;border-radius:16px;padding:clamp(18px,3vw,32px);text-align:center;max-width:760px;color:#2a1512}
+#card p{margin-inline:auto}#word{font-size:clamp(38px,8vw,64px);font-weight:800;line-height:1.1;margin:4px 0 14px}
+#card .seg{justify-content:center;margin:12px 0}#card .seg button,#card>button{border:2px solid #0d5c58;color:#0d5c58;background:none;min-height:48px;padding:8px 16px;border-radius:8px;cursor:pointer}
+#card .pick button{font-size:22px;min-height:64px;flex:1 1 170px}#card button.go,#card button.yes{background:#0d5c58;color:#fff}#card button:disabled{opacity:.55}#card button.yes:disabled{opacity:1}
+#msg{font-size:20px;min-height:3.2em}.prog{height:8px;background:#f1d9d3;border-radius:4px;overflow:hidden;margin:0 auto 14px;max-width:320px}.prog i{display:block;height:100%;background:#0d5c58}
+footer{background:var(--deep);color:#cfe6e2;font-size:15px}footer a{color:#fff}
+@media(prefers-reduced-motion:no-preference){.bar i,.meter i,.layers s{transition:width .4s}}
+</style></head><body>
+<header><div class="in"><a class="logo" href="#home"><i></i>Rewire</a>
+<nav aria-label="Sections"><a href="#home">Home</a><a href="#lab">Live lab</a><a href="#therapy">Therapy lab</a><a href="#findings">Findings</a><a href="#practice">Practice</a><a href="#about">About</a></nav></div></header>
+<main>
+<section data-view="home">
+ <div class="band teal hero"><div class="in two">
+  <div><span class="pill">Neuroscience meets AI</span>
+   <h1>What happens to words when a brain is damaged?</h1>
+   <p class="lead">Rewire gives real language AIs a stroke. You watch their words break apart, test which therapy brings them back, and practice with someone who has aphasia.</p>
+   <div class="row-btn"><a class="btn solid" href="#lab">Give an AI a stroke</a><a class="btn" href="#practice">Practice with someone</a></div></div>
+  <canvas id="herobrain" width="640" height="470" aria-label="A brain made of glowing dots, each one a group of an AI's cells"></canvas>
+ </div></div>
+ <div class="band"><div class="in cols3">
+  <div class="stat"><b>2 million</b><p>people in the US live with aphasia, the loss of language. Stroke is the leading cause. <a href="https://www.nidcd.nih.gov/health/aphasia">Source</a></p></div>
+  <div class="stat"><b>1 in 3</b><p>stroke survivors has aphasia. <a href="https://www.nidcd.nih.gov/health/aphasia">Source</a></p></div>
+  <div class="stat"><b>12 strokes</b><p>given to each AI in our experiments, with every therapy starting from exactly the same damage.</p></div>
+ </div></div>
+ <div class="band" style="background:var(--band)"><div class="in">
+  <h2>Three ways to explore</h2>
+  <div class="cols3" style="margin-top:18px">
+   <div class="step"><b>1</b><h3>Damage a live AI</h3><p>A small story-writing AI runs inside this page. Paint over its cells and watch its stories fall apart in real time.</p><a href="#lab">Open the live lab</a></div>
+   <div class="step"><b>2</b><h3>Test a therapy</h3><p>Give GPT-2 a stroke, then choose what it practices. Every answer was recorded from a real run.</p><a href="#therapy">Open the therapy lab</a></div>
+   <div class="step"><b>3</b><h3>Practice together</h3><p>A free word exercise for someone with aphasia and a partner, shaped by what the experiments found.</p><a href="#practice">Start practicing</a></div>
+  </div></div></div>
+ <div class="band"><div class="in two">
+  <div><h2>What we found</h2><p class="lead">Word drills alone fixed the AI's word test but never brought back its sentences. With damage in its first layers, they made sentences even worse. Starting therapy late didn't make recovery harder.</p><a class="btn" href="#findings" style="color:var(--link)">See the findings</a></div>
+  <div class="paper" style="border:2px solid var(--line)"><small>GPT-2 after a stroke and word drills only:</small><p>"Well, first I take a fruit fruit fruit fruit fruit fruit vegetable fruit vegetable vegetable vegetable…"</p></div>
+ </div></div>
+</section>
+
+<section data-view="lab">
+ <div class="band teal"><div class="in">
+  <h1 style="font-size:clamp(30px,4.4vw,46px)">Give an AI a stroke</h1>
+  <p class="lead">Paint over the brain to switch off cells. The AI then writes the same story again, live in your browser.</p>
+  <div class="labgrid" style="margin-top:18px">
+   <div>
+    <canvas id="live" width="640" height="470" aria-label="The AI's brain. Drag across it to damage cells."></canvas>
+    <div class="layers" id="layers"></div>
+    <p class="fine">Each dot is a group of 4 of the AI's 4,096 memory cells. Columns run from layer 1 on the left to layer 8 on the right; the brain outline is only a picture. Dots light up when their cells fire for the word being written.</p>
+    <div class="ctl"><span>Brush</span><div class="seg" id="tool"></div></div>
+    <div class="ctl"><span>Brush size</span><div class="seg" id="bsize"></div></div>
+    <div class="ctl"><span>Quick strokes</span><div class="seg" id="presets"></div></div>
+   </div>
+   <div>
+    <div class="ctl"><label for="prompt"><span>Story start</span></label><select id="prompt"></select></div>
+    <div class="paper"><small>Healthy AI</small><p id="healthy"><em>Loading the AI…</em></p></div>
+    <div class="paper"><small id="nowlab">Your AI</small><p id="now"><em>Loading the AI…</em></p></div>
+    <div class="meter"><span>Next word guessed right in test sentences<br><small class="soft" id="hscore">Healthy AI: –</small></span><span class="big" id="score">–</span><div class="bar"><i id="scorebar" style="width:0"></i><u id="healthymark"></u></div></div>
+    <p class="soft" id="lost">No cells damaged yet.</p>
+    <p class="fine" id="status"></p>
+   </div>
+  </div></div></div>
+ <div class="band"><div class="in two" style="align-items:start">
+  <div><h2>What you're seeing</h2><p>The AI is TinyStories-3M, a small language model trained on simple children's stories. It has 8 layers, and each layer has 512 memory cells. A stroke here sets a cell's output to zero.</p><p>Different places break language in different ways. Try a stroke in the first layers, then one in the last layers, and compare the stories.</p></div>
+  <div><h2>How this connects to the brain</h2><p>People with aphasia can get stuck on a word, which is called perseveration, or say fluent sentences that make little sense. The AI shows similar patterns, but it is a rough model: it has no regions like Broca's or Wernicke's areas, and it cannot heal on its own.</p></div>
+ </div></div>
+ <div class="band" style="background:var(--band)"><div class="in two" style="align-items:start">
+  <div><h2>The first layer matters most</h2><p>We switched off half the cells in one layer at a time, five times each with different cells, and tested the AI on the same sentences. Losing half of layer 1 hurt far more than losing half of any later layer.</p><p class="fine" id="mapnote"></p></div>
+  <div id="map"></div>
+ </div></div>
+</section>
+
+<section data-view="therapy">
+ <div class="band teal"><div class="in">
+  <h1 style="font-size:clamp(30px,4.4vw,46px)">Therapy lab</h1>
+  <p class="lead">Give GPT-2 a stroke, then choose a therapy and see which words come back.</p>
+  <div class="two" style="align-items:start;margin-top:18px">
+   <div><svg id="tbrain" viewBox="0 0 640 470" role="group" aria-label="GPT-2 drawn as a brain, split into three areas you can damage"></svg>
+    <p class="fine">Each dot stands for a group of GPT-2's cells. Areas run from its first layers to its last.</p>
+    <div class="ctl"><span>Size of the stroke</span><div class="seg" id="size"></div></div>
+    <button id="heal" type="button" class="btn" style="font-size:16px;min-height:44px">Start over with a healthy AI</button></div>
+   <div><div class="paper"><small id="ask"></small><p id="talk"></p></div>
+    <div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><span class="big" id="tscore"></span><span>of 100 new words sorted correctly</span></div>
+    <p class="fine" id="split"></p><ul class="quiz" id="quiz"></ul>
+    <div class="ctl" style="margin-top:16px"><span>Speech therapy</span><div class="seg" id="ther"></div></div>
+    <label for="step"><b id="stepl"></b></label><input id="step" type="range" min="0" max="4" value="0"></div>
+  </div></div></div>
+ <div class="band"><div class="in"><p class="fine">The word test asks GPT-2 to finish sentences like "A robin is a type of", choosing from ten categories. Test words are never used in therapy. Speech samples come from one run each; scores come from the same run.</p></div></div>
+</section>
+
+<section data-view="findings">
+ <div class="band"><div class="in">
+  <h1 style="font-size:clamp(30px,4.4vw,46px)">Findings</h1>
+  <p class="lead">We gave GPT-2 the same strokes again and again and changed one thing at a time. Bars are averages over 12 strokes; the thin brackets show the range we are 95% confident the average falls in.</p>
+ </div></div>
+ <div class="band" style="background:var(--band)"><div class="in"><h2 id="wt"></h2><p id="wp"></p><div id="wb"></div><p class="fine" id="wn"></p></div></div>
+ <div class="band" id="robust"><div class="in"><h2 id="rt"></h2><p id="rp"></p><div id="rb"></div></div></div>
+ <div class="band" style="background:var(--band)"><div class="in"><h2 id="find"></h2><p id="findp"></p><div id="bars"></div><p class="fine" id="findn"></p></div></div>
+ <div class="band"><div class="in two" style="align-items:start">
+  <div><h2>What this means</h2><p><b>For therapy research:</b> drilling single words can fix a test while hurting everyday language. A similar gap shows up in people: in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6700375/">a trial of computer word practice</a>, practiced words improved by about 16 points, but conversation did not.</p><p><b>Not a reason to wait:</b> an AI does not heal like a brain. In <a href="https://evidence.nihr.ac.uk/?p=59653">a review of almost 6,000 people</a>, therapy within a month of stroke was linked to the biggest gains, though people still improved more than six months later.</p></div>
+  <div><h2>Limits</h2><p>These are small AIs, not brains. The word lists were chosen by hand. "Waiting" means the AI kept learning from everyday stories, which is only a loose stand-in for life after a stroke. The practice tool has not been tested with patients. These results suggest questions worth testing in people; they are not medical advice.</p></div>
+ </div></div>
+</section>
+
+<section data-view="practice">
+ <div class="band pinkband"><div class="in">
+  <h1 style="font-size:clamp(30px,4.4vw,46px)">Practice together</h1>
+  <p class="lead">A word exercise for someone with aphasia and a partner. Every word comes with something to talk about, because the experiments showed drills alone are not conversation.</p>
+  <div id="card" aria-live="polite" style="margin-top:18px"></div>
+  <p class="fine" style="margin-top:16px;color:#6a3a32">For the partner: give plenty of time, accept pointing or gestures, and don't rush to correct. These tips come from the <a href="https://www.nidcd.nih.gov/health/aphasia">US National Institute on Deafness and Other Communication Disorders</a>. This exercise has not been tested with patients and does not replace a speech therapist. Nothing is saved or sent.</p>
+ </div></div>
+</section>
+
+<section data-view="about">
+ <div class="band"><div class="in two" style="align-items:start">
+  <div><h1 style="font-size:clamp(30px,4.4vw,46px)">About Rewire</h1>
+   <p class="lead">Rewire uses AI as a safe stand-in for a damaged brain. People cannot be given the same stroke twice to compare treatments. An AI can.</p>
+   <h3>The question behind it</h3><p>A stroke can cause aphasia. In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1995232">a study of four patients</a>, practicing unusual examples such as penguin also helped with common ones such as robin. We asked whether a damaged AI recovers the same way, and whether starting therapy late makes recovery harder.</p>
+   <h3>How a stroke works here</h3><p>A random share of the AI's cells is set to zero and kept at zero. Therapy trains only the cells that survive. A fake therapy, with the same words but scrambled answers, checks that recovery is real relearning.</p></div>
+  <div><h3>The AIs</h3><p>GPT-2, a 124-million-parameter language model from 2019, runs the therapy experiments. TinyStories-3M, an 8-million-parameter story model, runs live in the live lab.</p>
+   <h3>Earlier work</h3><p>Others have <a href="https://arxiv.org/abs/2605.16222">damaged language AIs to study aphasia</a> and <a href="https://arxiv.org/abs/2508.04749">retrained them afterwards</a>. Rewire adds side-by-side therapy comparisons on the same strokes, a timing test, a live in-browser lab and a practice tool.</p>
+   <h3>Built with</h3><p>GPT-2 (OpenAI), TinyStories-3M and the TinyStories dataset (Ronen Eldan and Yuanzhi Li), PyTorch, Hugging Face Transformers and the Figtree font.</p></div>
+ </div></div>
+</section>
+</main>
+<footer class="band"><div class="in">Rewire is a research demo, not medical advice. If you think someone is having a stroke, call your local emergency number, such as 911 in the US.</div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>

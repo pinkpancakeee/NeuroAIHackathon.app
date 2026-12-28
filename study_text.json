@@ -1,0 +1,5 @@
+{
+ "title": "Real practice worked. Unusual words were no shortcut.",
+ "text": "We gave the AI 12 different strokes and tried every therapy on each one. The bars show how many new words it sorted correctly after 30 practice rounds.",
+ "note": "Averages over 12 strokes that hit the first six of GPT-2's 12 layers, 40% of cells. Fake therapy uses the same words with scrambled answers. Common words worked slightly faster at first, but both therapies ended level. In the four patients, unusual words helped more broadly; this AI did not show that pattern."
+}
